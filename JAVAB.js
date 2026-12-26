@@ -1,13 +1,13 @@
 /* =========================================================
-   Boda Yajaira & David — lógica de la invitación
+   Boda Juan & Yerianny — lógica de la invitación
    ========================================================= */
 
 // ---------- CONFIGURACIÓN (editar para cada boda) ----------
 const FECHA_BODA = '2027-03-20T18:30:00-04:00';
-// Nombre por invitado y confirmación: panel Invitavale (invitavale-rsvp.js, data-iv-evento en <body>).
+// Nombre por invitado y confirmación: modo de muestra, no guarda nada.
 const UBICACIONES = {
-    ceremony: 'https://maps.app.goo.gl/8ySvzNhiZj94DKgK8',   // Hyatt Centric, Santo Domingo
-    reception: 'https://maps.app.goo.gl/8ySvzNhiZj94DKgK8'
+    ceremony: 'https://www.google.com/maps/search/?api=1&query=Zona+Colonial+Santo+Domingo',   // Salón Bella Vista, Santo Domingo
+    reception: 'https://www.google.com/maps/search/?api=1&query=Zona+Colonial+Santo+Domingo'
 };
 
 let isPlaying = false;

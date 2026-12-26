@@ -1,10 +1,10 @@
 /* =========================================================
-   Boda Yajaira & David — entrada, portada fija, cuenta
+   Boda Juan & Yerianny — entrada, portada fija, cuenta
    regresiva, calendario, música y confirmación
    ========================================================= */
 (function () {
     'use strict';
-    const FECHA = new Date('2027-03-20T18:30:00-04:00');
+    const FECHA = new Date('2027-12-31T18:30:00-04:00');
     const MAX_GENERAL = 6;                       // personas por confirmación en el link general
     const $ = function (id) { return document.getElementById(id); };
     const quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -91,13 +91,13 @@
     }
     contar(); setInterval(contar, 1000);
 
-    /* ---------- Calendario de marzo 2027 ---------- */
+    /* ---------- Calendario de diciembre 2027 ---------- */
     const cal = $('calendario');
     if (cal) {
         let h = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(function (d) { return '<span class="dn">' + d + '</span>'; }).join('');
-        const ini = (new Date(2027, 2, 1).getDay() + 6) % 7;
+        const ini = (new Date(2027, 11, 1).getDay() + 6) % 7;
         for (let i = 0; i < ini; i++) h += '<span></span>';
-        for (let d = 1; d <= 31; d++) h += '<span' + (d === 20 ? ' class="c-boda"' : '') + '>' + d + '</span>';
+        for (let d = 1; d <= 31; d++) h += '<span' + (d === 31 ? ' class="c-boda"' : '') + '>' + d + '</span>';
         cal.innerHTML = h;
     }
 
@@ -167,20 +167,15 @@
 
     form.addEventListener('submit', function (e) {
         e.preventDefault();
-        const err = $('rError'), btn = $('rEnviar');
+        const err = $('rError');
         err.textContent = '';
         const nom = $('rNombre').value.trim();
         if (nom.length < 2) { err.textContent = 'Escribe tu nombre.'; $('rNombre').focus(); return; }
         const em = $('rEmail').value.trim();
         if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { err.textContent = 'Revisa el email o déjalo en blanco.'; $('rEmail').focus(); return; }
-        const API = window.InvitavaleRSVP;
-        if (!API || !API.rpc) { err.textContent = 'No se pudo conectar. Revisa tu internet e intenta de nuevo.'; return; }
+        // Muestra: aquí no se guarda nada
         const si = asiste(), cant = si ? ad + ni : 0;
-        btn.disabled = true; btn.textContent = 'Enviando…';
-        API.rpc('rsvp_responder', { p_event: API.evento, p_codigo: inv ? API.codigo : null, p_nombre: nom, p_asiste: si, p_cantidad: cant, p_telefono: null, p_mensaje: mensaje() })
-            .then(function () { hecho(si, cant); })
-            .catch(function (x) { err.textContent = (x && x.message) || 'No se pudo enviar. Intenta de nuevo.'; })
-            .then(function () { btn.disabled = false; btn.textContent = 'Enviar confirmación'; });
+        hecho(si, cant);
     });
 
     pintarPersonas();
@@ -193,11 +188,6 @@
         pintarPersonas();
         if (g.respuesta) hecho(g.respuesta.asiste, g.respuesta.cantidad || 0);
     }
-    let intentos = 0;
-    (function esperar() {
-        if (window.InvitavaleRSVP && window.InvitavaleRSVP.listo) { window.InvitavaleRSVP.listo.then(conInvitado).catch(function () {}); return; }
-        if (++intentos < 60) setTimeout(esperar, 100);
-    })();
 })();
 
 function showDressCode() { if (window.openDressCodeModal) window.openDressCodeModal(); }

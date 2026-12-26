@@ -12,20 +12,20 @@
         mesaRegalosUrl: '',
         titulares: [
             {
-                nombre: 'Lucía Alejandra Rosario',
+                nombre: 'Juan (nombre completo)',
                 cuentas: [
                     ['Banco · Ahorro', '000-000000-0']
                 ],
                 cedula: '000-0000000-0',
-                correo: 'lucia@ejemplo.com'
+                correo: 'juan@ejemplo.com'
             },
             {
-                nombre: 'Héctor Daniel Peña',
+                nombre: 'Yerianny (nombre completo)',
                 cuentas: [
                     ['Banco · Ahorro', '000-000000-0']
                 ],
                 cedula: '000-0000000-0',
-                correo: 'hector@ejemplo.com'
+                correo: 'yerianny@ejemplo.com'
             }
         ]
     };
